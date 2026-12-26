@@ -72,6 +72,7 @@ server {
   }
 }
 CFG
+rm -f /etc/nginx/sites-enabled/default  # here, because Railway brings back files a later image layer deletes
 nginx
 
 as_t3 node /opt/railway/pair.mjs &

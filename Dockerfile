@@ -56,13 +56,15 @@ RUN curl -LsSf https://astral.sh/uv/install.sh | UV_INSTALL_DIR=/usr/local/bin s
   && ln -s /usr/bin/fdfind /usr/local/bin/fd \
   # nginx `auto` sizes from the host's cores on Railway, not the container's limit.
   && sed -i 's/^worker_processes .*/worker_processes 2;/' /etc/nginx/nginx.conf \
-  && rm -f /etc/nginx/sites-enabled/default \
   # Agents run as a normal user (Claude Code refuses its skip-permissions mode as root),
   # with passwordless sudo, as on a t3os PC.
   && { userdel -r ubuntu 2>/dev/null || true; } \
   && useradd -m -u 1000 -s /bin/bash t3 && chown -R t3:t3 /opt/npm \
   && printf '%s\n' 'Defaults env_keep += "DEBIAN_FRONTEND"' 't3 ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/t3 && visudo -cf /etc/sudoers.d/t3 && chmod 440 /etc/sudoers.d/t3 \
-  && echo 'export PATH="$HOME/.local/bin:/opt/npm/bin:$PATH"' > /etc/profile.d/local-bin.sh
+  && echo 'export PATH="$HOME/.local/bin:/opt/npm/bin:$PATH"' > /etc/profile.d/local-bin.sh \
+  # Running the agents as root leaves folders here that the t3 user can't write to. Must be in
+  # this step: Railway brings back files that a later layer deletes.
+  && rm -rf /tmp/* /tmp/.[!.]*
 
 COPY railway /opt/railway
 RUN chmod 755 /opt/railway/* /opt/railway/shims/* \
@@ -71,8 +73,7 @@ RUN chmod 755 /opt/railway/* /opt/railway/shims/* \
   && grep -qx "version=${T3OS_VERSION}" /tmp/t3os/VERSION \
   && /opt/railway/install-t3os.sh /tmp/t3os \
   && ln -s /opt/railway/systemd-inhibit /usr/local/bin/systemd-inhibit \
-  # Running the agents as root above left folders here that the t3 user can't write to.
-  && rm -rf /tmp/* /tmp/.[!.]*
+  && rm -rf /tmp/t3os
 
 EXPOSE 8080
 ENTRYPOINT ["/usr/bin/tini", "-g", "--", "/opt/railway/entrypoint.sh"]
