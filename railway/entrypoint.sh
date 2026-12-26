@@ -10,7 +10,7 @@ total=$(awk '/^MemTotal:/ {print int($2 / 1024)}' /proc/meminfo)
 if [[ $lim =~ ^[0-9]+$ ]] && ((lim / 1048576 <= total * 3)); then
   mb=$((lim / 1048576)) from=cgroup
 else
-  mb=$total from=MemTotal
+  mb=$((total * 2)) from="2 x MemTotal"
 fi
 echo "memory: ${mb} MB (${from}; memory.max=${lim}, MemTotal=${total} MB)"
 # From 0.1.11 the T3 server alone peaks at about 450 MB while starting, so on 0.5 GB the kernel
