@@ -1,0 +1,6 @@
+#!/bin/sh
+# /usr/bin/google-chrome-stable. The entrypoint tests whether this container allows Chrome's own
+# sandbox. Where it doesn't, Chrome starts only without it, and the container is the sandbox.
+# /dev/shm is small in containers, and a page that fills it crashes.
+[ -e /run/t3os-no-sandbox ] && set -- --no-sandbox --test-type "$@"
+exec /opt/google/chrome/google-chrome --disable-dev-shm-usage "$@"

@@ -1,0 +1,46 @@
+#!/usr/bin/python3
+"""Stands in for `systemd-run --user`, which a container doesn't have. Only for t3os-space:
+starts a program of an agent screen in its own session and notes it under the screen's slice,
+so the systemctl next to this file can stop it."""
+import os
+import subprocess
+import sys
+
+env, cwd, slice_, unit = dict(os.environ), None, "", ""
+args = sys.argv[1:]
+while args and args[0] != "--":
+    a = args.pop(0)
+    if a == "-E":
+        k, v = args.pop(0).split("=", 1)
+        env[k] = v
+    elif a.startswith("--slice="):
+        slice_ = a[8:]
+    elif a.startswith("--unit="):
+        unit = a[7:]
+    elif a.startswith("--working-directory="):
+        cwd = a[20:]
+    elif a not in ("--user", "--quiet", "--collect", "--expand-environment=no"):
+        sys.exit(f"systemd-run (container): unknown option {a}")
+argv = args[1:]
+# The programs of a screen get the normal PATH, not the one with these stand-ins.
+env["PATH"] = ":".join(p for p in env["PATH"].split(":") if not p.startswith("/opt/railway"))
+if argv[0] == "Xvnc":
+    # The same screen without a VNC server: nothing listens, nothing can be viewed remotely.
+    argv = ["Xvfb", argv[1], "-screen", "0", "1440x900x24", "-nolisten", "tcp"]
+os.makedirs("/tmp/t3os-logs", mode=0o700, exist_ok=True)
+
+
+def child():
+    # When memory runs out, the kernel should take an agent's browser, not the T3 server.
+    with open("/proc/self/oom_score_adj", "w") as f:
+        f.write("500")
+
+
+with open(f"/tmp/t3os-logs/{unit or slice_ + '-' + os.path.basename(argv[0])}.log", "ab") as log:
+    p = subprocess.Popen(argv, env=env, cwd=cwd or env.get("HOME"), stdin=subprocess.DEVNULL, stdout=log,
+                         stderr=log, start_new_session=True, preexec_fn=child)
+d = f"/tmp/t3os-spaces/run/{slice_}"
+os.makedirs(d, mode=0o700, exist_ok=True)
+with open(f"/proc/{p.pid}/stat") as f:
+    started = f.read().rsplit(")", 1)[1].split()[19]
+open(f"{d}/{p.pid}", "w").write(started)
