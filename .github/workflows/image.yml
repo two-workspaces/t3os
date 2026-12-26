@@ -1,11 +1,11 @@
 # Builds the image the Railway template deploys, so a deploy pulls a finished image instead of
-# building on Railway's builders. Each push to main gets ghcr.io/<this repo>:<short sha>; point
-# template-config.json at it, then republish.
+# building on Railway's builders. Each push gets ghcr.io/<this repo>:<short sha>. After its test on
+# Railway, release.yml gives it a version number, which template-config.json points at.
 name: Image
 on:
   push:
     branches: [main]
-    paths-ignore: ["README.md", "template-*.json", "zeabur-template.yaml", "images/**"]
+    paths-ignore: ["README.md", "template-*.json", ".github/**", "zeabur-template.yaml", "images/**"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,7 +27,7 @@ jobs:
         with:
           push: true
           platforms: linux/amd64
-          tags: ghcr.io/${{ github.repository }}:${{ env.SHORT_SHA }},ghcr.io/${{ github.repository }}:latest
+          tags: ghcr.io/${{ github.repository }}:${{ env.SHORT_SHA }}
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

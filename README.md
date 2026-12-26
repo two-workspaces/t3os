@@ -22,7 +22,7 @@ One service, one volume. You use it through [T3 Code](https://github.com/pingdot
 **What this template adds:**
 
 - **Locked by default.** Every API call, WebSocket and terminal needs a T3 session, and a device only gets one with a one-time link from a page behind a generated password.
-- **Pinned versions:** T3 Code 0.1.18, Claude Code 2.1.358, Codex 0.177.4 and OpenCode 2.5.1.
+- **Pinned versions** in image 0.1.0: t3os 0.0.6, T3 Code 0.1.18, Claude Code 2.1.358, Codex 0.177.4 and OpenCode 2.5.1.
 - **Your home folder persists:** agent logins, T3 threads and your repos.
 
 ## Common Use Cases
@@ -63,7 +63,7 @@ Notes and limits:
 - **Chrome runs without its own sandbox here,** because Railway's containers don't allow it. The container is the only wall between a bad web page and this box, so don't send agents to sites you don't trust.
 - Packages installed with `apt-get` are gone after a redeploy. Tools in `~/.local/bin` stay.
 - There is no Docker daemon and no systemd in the box.
-- **t3os is an early alpha,** and so is this. The versions are pinned in the image; a redeploy takes the image your service points at.
+- **Updates:** t3os is an early alpha with new releases almost every day, and this image follows it. Each version is tested on Railway before it gets a number. To take new versions, open the service's Settings → Source → **Configure Auto Updates** and pick a time window when no agent works, because an update restarts the box. Or change the image tag there by hand. Your home folder stays.
 - Problems with this template belong in [its own repo](https://github.com/two-workspaces/t3os/issues), not in t3os's.
 
 ## Why Deploy t3os on Railway?

@@ -1,0 +1,31 @@
+# Gives a tested image its version number. Railway offers newer x.y.z tags to services that run
+# this image, so a number must only ever go to an image that passed its test on Railway:
+#   gh workflow run release.yml -f sha=<7 characters> -f version=0.1.1
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      sha: { description: "Image tag of the tested commit (7 characters)", required: true }
+      version: { description: "New version, x.y.z", required: true }
+permissions:
+  contents: read
+  packages: write
+jobs:
+  release:
+    if: github.repository_owner == 'two-workspaces'
+    runs-on: ubuntu-latest
+    env:
+      SHA: ${{ inputs.sha }}
+      VERSION: ${{ inputs.version }}
+      IMAGE: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          [[ $SHA =~ ^[0-9a-f]{7}$ && $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if docker buildx imagetools inspect "$IMAGE:$VERSION" >/dev/null 2>&1; then echo "$VERSION exists already"; exit 1; fi
+          docker buildx imagetools create -t "$IMAGE:$VERSION" -t "$IMAGE:latest" "$IMAGE:$SHA"
+          docker buildx imagetools inspect "$IMAGE:$VERSION"
