@@ -4,6 +4,8 @@
 
 [t3os](https://github.com/pingdotgg/t3os) is an operating system for coding agents: Ubuntu set up so that an agent can install tools, open a browser and use apps without stopping to ask you. The real t3os installs from a USB stick, erases a spare PC and doesn't support a VPS. **This is an unofficial container version for people without a spare PC.** It isn't made or supported by T3 Tools.
 
+![An agent opens the page it just built in a browser that you can watch and take over](https://raw.githubusercontent.com/two-workspaces/t3os/main/images/live-browser.jpg)
+
 ## About Hosting t3os
 
 One service, one volume. You use it through [T3 Code](https://github.com/pingdotgg/t3code) in your browser, on your phone or in the desktop app. Claude Code, Codex and OpenCode run on the box and keep working with your laptop closed.
@@ -56,7 +58,7 @@ One service, one volume. You use it through [T3 Code](https://github.com/pingdot
 
 Notes and limits:
 
-- **Memory:** T3 Code needs at least 1 GB, and Chrome and running agents need more. Under 1 GB the service serves a notice page instead of starting.
+- **Memory:** about 0.6 GB idle. One agent with a simple page in Chrome runs in 1 GB, but heavy sites need 2 GB or more, and two agents with Chrome open used 2.3 GB. When memory runs out, an agent's Chrome is closed first and T3 Code keeps running. Under 1 GB (Railway's Free plan) you get a notice page instead of a server that crashes over and over.
 - **This server runs arbitrary commands.** Agents have a shell with passwordless `sudo`. The pairing lock and `T3_SETUP_PASSWORD` are all that protect it, so keep the password secret, treat pairing links like passwords, and log in only to accounts you trust an agent with.
 - **Chrome runs without its own sandbox here,** because Railway's containers don't allow it. The container is the only wall between a bad web page and this box, so don't send agents to sites you don't trust.
 - Packages installed with `apt-get` are gone after a redeploy. Tools in `~/.local/bin` stay.
