@@ -21,7 +21,7 @@ One service, one volume. You use it through [T3 Code](https://github.com/pingdot
 
 - **Locked by default.** Every API call, WebSocket and terminal needs a T3 session, and a device only gets one with a one-time link from a page behind a generated password.
 - **Pinned versions:** T3 Code 0.1.18, Claude Code 2.1.358, Codex 0.177.4 and OpenCode 2.5.1.
-- **Your home folder persists:** agent logins, T3 threads and the repos in `~/Code`.
+- **Your home folder persists:** agent logins, T3 threads and your repos.
 
 ## Common Use Cases
 
@@ -50,7 +50,7 @@ One service, one volume. You use it through [T3 Code](https://github.com/pingdot
 - **Codex:** choose **Continue with ChatGPT** in Settings → Providers, or run `codex login --device-auth`. Or set `OPENAI_API_KEY`.
 - **OpenCode:** in Settings → Providers, choose **Add provider** → OpenCode, then pick a model marked Free. Its sessions in one project folder share a screen.
 
-**3. Add a project.** Use **Add project** → Git URL, or a folder in `~/Code`. Set `GH_TOKEN` for private repos.
+**3. Add a project.** Use **Add project** → New project, Git URL, or a folder in `~/Code`. Set `GH_TOKEN` for private repos. For commits, run `git config --global user.name "You"` and `git config --global user.email you@example.com` once in the terminal.
 
 **4. Ask for something with a browser,** such as "Start the dev server, open it in Chrome and fix what looks wrong."
 
@@ -58,6 +58,7 @@ Notes and limits:
 
 - **Memory:** T3 Code needs at least 1 GB, and Chrome and running agents need more. Under 1 GB the service serves a notice page instead of starting.
 - **This server runs arbitrary commands.** Agents have a shell with passwordless `sudo`. The pairing lock and `T3_SETUP_PASSWORD` are all that protect it, so keep the password secret, treat pairing links like passwords, and log in only to accounts you trust an agent with.
+- **Chrome runs without its own sandbox here,** because Railway's containers don't allow it. The container is the only wall between a bad web page and this box, so don't send agents to sites you don't trust.
 - Packages installed with `apt-get` are gone after a redeploy. Tools in `~/.local/bin` stay.
 - There is no Docker daemon and no systemd in the box.
 - **t3os is an early alpha,** and so is this. The versions are pinned in the image; a redeploy takes the image your service points at.
