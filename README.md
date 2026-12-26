@@ -10,7 +10,7 @@ One service, one volume. You use it through [T3 Code](https://github.com/pingdot
 
 **What it takes from t3os 0.0.6:**
 
-- **A screen for each agent.** t3os's desktop tools give every Claude Code or Codex session its own private screen, with its own mouse, keyboard and Chrome, so two agents never click in each other's windows. It opens on first use and closes with the session.
+- **A screen for each agent.** t3os's desktop tools give every Claude Code or Codex session its own private screen, with its own mouse, keyboard and Chrome, so two agents don't click in each other's windows. It opens on first use and closes with the session. OpenCode gets the tools too, with one screen per project folder.
 - **No sudo password.** Agents run as a normal user with passwordless `sudo`, so they install what a repo needs.
 - **Notes for the agent.** Every session starts knowing what the box is, what it may install, how to open a browser and what survives a redeploy. They are t3os's notes, rewritten for a container.
 - **The tools:** Google Chrome, `git`, `gh`, `lazygit`, `delta`, Node 22, `pnpm`, `bun`, Python 3 and `uv`, build tools, `ripgrep`, `ffmpeg`, ImageMagick, `sqlite3` and `tmux`.
@@ -48,7 +48,7 @@ One service, one volume. You use it through [T3 Code](https://github.com/pingdot
 
 - **Claude:** run `claude auth login`, open the URL it prints, then paste the code back. Or set `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN`.
 - **Codex:** choose **Continue with ChatGPT** in Settings → Providers, or run `codex login --device-auth`. Or set `OPENAI_API_KEY`.
-- **OpenCode:** in Settings → Providers, choose **Add provider** → OpenCode, then pick a model marked Free. It gets T3's preview browser, but not the private screens.
+- **OpenCode:** in Settings → Providers, choose **Add provider** → OpenCode, then pick a model marked Free. Its sessions in one project folder share a screen.
 
 **3. Add a project.** Use **Add project** → Git URL, or a folder in `~/Code`. Set `GH_TOKEN` for private repos.
 
