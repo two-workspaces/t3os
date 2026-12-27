@@ -9,7 +9,7 @@
 - For a visible app, call `screen_info` of the desktop tools and wait for the reply. Check `echo "$DISPLAY"` in the next shell. If it differs, prefix the app command with the returned `DISPLAY=:N`. Nobody can watch that screen live: take a screenshot when your user should see it.
 - `google-chrome` already has the flags that this container needs.
 - At the login page of a website, ask your user to sign in in the T3 Code preview browser, not in chat.
-- Before a large build, check the memory limit: `cat /sys/fs/cgroup/memory.max` (or `free -h` if there is no such file). Chrome and a build together need more than 2 GB. If memory is low, reduce the worker count and run one build at a time.
+- Before a large build, check the memory limit: `cat /sys/fs/cgroup/memory.max` (or `free -h` if there is no such file). Chrome and a build together need more than 2 GB. `nproc` can show the cores of the host, so give a build few workers, such as `make -j2` or `cargo build -j2`, and run one build at a time. After a memory kill, reduce concurrency before you retry.
 - After a browser timeout, inspect the page before you repeat a click. The first action may have succeeded.
 - A port that you open is not reachable from the internet. Your user can open it in the T3 Code preview browser.
 - There is no systemd and no Docker daemon. For work that must run after this session, use `setsid -f <command> >~/.cache/<name>.log 2>&1`. A redeploy stops it.

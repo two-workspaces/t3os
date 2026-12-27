@@ -79,9 +79,13 @@ as_t3 node /opt/railway/pair.mjs &
 unset T3_SETUP_PASSWORD
 
 # The daemon that gives each agent session its own screen. Its folder is new on each start.
+# T3 Code ends an idle agent after a few minutes, and its screen, with Chrome and its logins, then
+# waits 30 minutes for it. Two Chromes need over 2 GB: none waits below 4 GB, 1 at 4, 2 at 6, 3 from 8.
+keep=$((mb / 1900 - 1)); keep=$((keep < 0 ? 0 : keep > 3 ? 3 : keep))
+echo "agent screens: up to ${keep} wait for their session"
 rm -rf /tmp/t3os-spaces
 ( while :; do
-    as_t3 PATH="/opt/railway/shims:$PATH" python3 /usr/local/bin/t3os-space daemon || true
+    as_t3 PATH="/opt/railway/shims:$PATH" T3OS_KEEP_SCREENS="$keep" python3 /usr/local/bin/t3os-space daemon || true
     echo "agent screens: the daemon stopped, starting it again"; sleep 5
   done ) &
 

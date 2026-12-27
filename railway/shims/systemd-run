@@ -19,7 +19,8 @@ while args and args[0] != "--":
         unit = a[7:]
     elif a.startswith("--working-directory="):
         cwd = a[20:]
-    elif a not in ("--user", "--quiet", "--collect", "--expand-environment=no"):
+    # ExitType=cgroup (an app lives until its last process ends) is how it works here anyway.
+    elif a not in ("--user", "--quiet", "--collect", "--expand-environment=no", "--property=ExitType=cgroup"):
         sys.exit(f"systemd-run (container): unknown option {a}")
 argv = args[1:]
 # The programs of a screen get the normal PATH, not the one with these stand-ins.

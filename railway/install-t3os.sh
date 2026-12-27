@@ -4,9 +4,9 @@
 # `t3os` command, whose updates and bug reports are about a real t3os PC.
 set -euo pipefail
 src=$1/stick/root
-for f in usr/local/bin/{t3os-space,google-chrome} usr/local/lib/t3os/{agent-shell.sh,desktop_mcp.py,panel} \
+for f in usr/local/bin/{t3os-space,google-chrome} usr/local/lib/t3os/{agent-shell.sh,desktop_mcp.py,wait_button.py,panel} \
   usr/local/share/{t3os,fonts/t3os,themes/t3os} etc/xdg/t3os etc/gtk-3.0/settings.ini etc/gtk-4.0/settings.ini \
-  usr/share/glib-2.0/schemas/90_t3os.gschema.override usr/local/share/applications/t3os-chrome.desktop; do
+  usr/share/glib-2.0/schemas/90_t3os.gschema.override usr/local/share/applications/{t3os-chrome,com.google.Chrome}.desktop; do
   mkdir -p "/$(dirname "$f")"
   cp -r "$src/$f" "/$(dirname "$f")/"
 done

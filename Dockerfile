@@ -4,8 +4,8 @@ FROM ubuntu:26.04
 # t3os: version and the commit of its release tag. Its screen system, theme and agent shell
 # hook are used as they are; railway/patch-t3os.py changes the few lines that need a PC.
 # upgrade: github pingdotgg/t3os
-ARG T3OS_VERSION=0.0.6
-ARG T3OS_COMMIT=808d72338a3f6459b57f8f6be5b9ac6f38ce233f
+ARG T3OS_VERSION=0.0.8
+ARG T3OS_COMMIT=d40d76f0d684dceb67251a382da00bfffab57d78
 # T3: version + sha256 of t3-<v>-linux-x64.tar.gz from the release's SHA256SUMS.
 # upgrade: github pingdotgg/t3code
 ARG T3_VERSION=0.1.18
@@ -13,10 +13,10 @@ ARG T3_SHA256=f0e117ca1fd9319a6161db432f99db7f51ef26d59e1efdb5dd3001eab97f75b2
 # upgrade: npm @anthropic-ai/claude-code
 ARG CLAUDE_CODE_VERSION=2.1.358
 # upgrade: npm @openai/codex
-ARG CODEX_VERSION=0.177.4
+ARG CODEX_VERSION=0.180.0
 # OpenCode 2 (@opencode/cli); T3 gives OpenCode 1.x only limited support.
 # upgrade: npm @opencode/cli
-ARG OPENCODE_VERSION=2.5.1
+ARG OPENCODE_VERSION=2.6.7
 
 # Global npm installs go to /opt/npm, owned by the t3 user, so T3's "Update" button for
 # Claude/Codex works without root (until the next redeploy restores the pinned versions).
