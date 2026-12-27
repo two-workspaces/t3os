@@ -22,7 +22,7 @@ One service, one volume. You use it through [T3 Code](https://github.com/pingdot
 **What this template adds:**
 
 - **Locked by default.** Every API call, WebSocket and terminal needs a T3 session, and a device only gets one with a one-time link from a page behind a generated password.
-- **Pinned versions** in image 0.1.0: t3os 0.0.6, T3 Code 0.1.18, Claude Code 2.1.358, Codex 0.177.4 and OpenCode 2.5.1.
+- **Pinned versions** in image 0.1.2: t3os 0.0.8, T3 Code 0.1.18, Claude Code 2.1.358, Codex 0.180.0 and OpenCode 2.6.7.
 - **Your home folder persists:** agent logins, T3 threads and your repos.
 
 ## Common Use Cases
