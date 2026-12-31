@@ -25,9 +25,10 @@ edit("/usr/local/bin/t3os-space",
 
 # What the desktop tools tell the agent.
 edit("/usr/local/lib/t3os/desktop_mcp.py",
-     ('''    if shared_on_tailnet(port):
+     ('''    if host := tailnet_host(port):
         watch = f"To watch: vnc://{host}:{port} on the tailnet (without one, SSH tunnel to port {port})"
     else:
+        host = os.uname().nodename
         watch = ("Could not confirm Tailscale sharing. To watch, use an SSH tunnel "
                  f"(`ssh -o ExitOnForwardFailure=yes -L {port}:localhost:{port} {host}`, then `vnc://localhost:{port}`)")
 ''', '''    watch = "Nobody can watch this screen live. Call screenshot and describe or attach what it shows"
@@ -41,7 +42,6 @@ edit("/usr/local/lib/t3os/desktop_mcp.py",
       "The screen stops at most 30 minutes after this session ends."),
      ("journalctl --user -u {unit}", "cat /tmp/t3os-logs/{unit}.log"),
      ("output goes to the\n    journal. The reply then names the unit.", "output goes to a\n    log file. The reply names it."),
-     ("then run: systemctl --user restart t3os-spaced", "then try again in 5 seconds"),
      ("After a start of the PC it \"\n                               \"can need 40 seconds.",
       "After a start of the service it \"\n                               \"can need a few seconds."))
 

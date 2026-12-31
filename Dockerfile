@@ -4,8 +4,8 @@ FROM ubuntu:26.04
 # t3os: version and the commit of its release tag. Its screen system, theme and agent shell
 # hook are used as they are; railway/patch-t3os.py changes the few lines that need a PC.
 # upgrade: github pingdotgg/t3os
-ARG T3OS_VERSION=0.0.8
-ARG T3OS_COMMIT=d40d76f0d684dceb67251a382da00bfffab57d78
+ARG T3OS_VERSION=0.0.9
+ARG T3OS_COMMIT=2b17de38f45af57be3c2e8f70dbcfa25ea952628
 # T3: version + sha256 of t3-<v>-linux-x64.tar.gz from the release's SHA256SUMS.
 # upgrade: github pingdotgg/t3code
 ARG T3_VERSION=0.1.18

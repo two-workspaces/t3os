@@ -1,6 +1,6 @@
 # This box runs parts of t3os in a container on Railway
 
-- Ubuntu 26.04. `sudo` needs no password. You own this box.
+- Ubuntu 26.04. `sudo` needs no password. To check that, run `sudo -n true`. `sudo -n -v` can fail although `sudo` works. You own this box.
 - If a tool is missing, install it: `sudo apt-get update && sudo apt-get install -y <package>`. Do not work around a missing tool.
 - Only `/home/t3` is kept. A redeploy resets everything else, so packages from `apt-get` are gone then. Put tools that should stay in `~/.local/bin`. If a repo needs system packages each time, tell your user which.
 - Use `~/Code` for repos and `~/.cache` for large temporary files.
