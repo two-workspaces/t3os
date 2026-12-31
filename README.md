@@ -10,9 +10,9 @@
 
 One service, one volume. You use it through [T3 Code](https://github.com/pingdotgg/t3code) in your browser, on your phone or in the desktop app. Claude Code, Codex and OpenCode run on the box and keep working with your laptop closed.
 
-**What it takes from t3os 0.0.8:**
+**What it takes from t3os 0.0.9:**
 
-- **A screen for each agent.** t3os's desktop tools give every Claude Code or Codex session its own private screen, with its own mouse, keyboard and Chrome, so two agents don't click in each other's windows. It opens on first use. When T3 Code ends an idle agent, its screen waits up to 30 minutes with Chrome and its logins, and the agent gets it back with your next message. On a service with less than 4 GB of memory, the screen closes with the session instead. OpenCode gets the tools too, with one screen per project folder.
+- **A screen for each agent.** t3os's desktop tools give every Claude Code or Codex session its own private screen, with its own mouse, keyboard and Chrome, so two agents don't click in each other's windows. It opens on first use. When T3 Code ends an idle agent, its screen waits up to 30 minutes with Chrome and its logins, and the agent gets it back with your next message. On a service with less than 4 GB of memory, the screen closes with the session instead. OpenCode gets the tools too, with one screen per project folder. Chrome on an agent's screen saves its downloads in `~/Downloads/screen-<number>`.
 - **No sudo password.** Agents run as a normal user with passwordless `sudo`, so they install what a repo needs.
 - **Notes for the agent.** Every session starts knowing what the box is, what it may install, how to open a browser and what survives a redeploy. They are t3os's notes, rewritten for a container.
 - **The tools:** Google Chrome, `git`, `gh`, `lazygit`, `delta`, Node 22, `pnpm`, `bun`, Python 3 and `uv`, build tools, `ripgrep`, `ffmpeg`, ImageMagick, `sqlite3` and `tmux`.
@@ -22,7 +22,7 @@ One service, one volume. You use it through [T3 Code](https://github.com/pingdot
 **What this template adds:**
 
 - **Locked by default.** Every API call, WebSocket and terminal needs a T3 session, and a device only gets one with a one-time link from a page behind a generated password.
-- **Pinned versions** in image 0.1.2: t3os 0.0.8, T3 Code 0.1.18, Claude Code 2.1.358, Codex 0.180.0 and OpenCode 2.6.7.
+- **Pinned versions** in image 0.1.3: t3os 0.0.9, T3 Code 0.1.18, Claude Code 2.1.358, Codex 0.180.0 and OpenCode 2.6.7.
 - **Your home folder persists:** agent logins, T3 threads and your repos.
 
 ## Common Use Cases
